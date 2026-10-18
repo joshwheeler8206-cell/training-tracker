@@ -152,7 +152,12 @@ main#empty { text-align: center; }
 .co-row { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-top: 1px solid var(--line); }
 .co-row.co-th { padding: 8px 14px; background: #f4f2fa; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
 .co-item { flex: 1; min-width: 0; font-size: 13px; overflow-wrap: break-word; }
-.co-drv, .co-tr { width: 70px; flex-shrink: 0; }
+/* Every group must reserve the SAME width for the trailing columns or the
+   initials boxes stop lining up down the card (the compliance group's longer
+   label used to be given an extra 34px, which shifted its columns left). So
+   both initials columns use the width the longest label needs. */
+.co-drv { width: 70px; flex-shrink: 0; }
+.co-tr { width: 104px; flex-shrink: 0; }
 .co-date { width: 118px; flex-shrink: 0; }
 /* The header cells name the initials ("Trainee Initials" / "Trainer Initials").
    Phones get the short wording instead — see the 480px block below. */
@@ -235,11 +240,10 @@ textarea { font-family: inherit; }
   .co-drv, .co-tr, .co-date { flex: 1 1 0; width: auto; }
 }
 
-/* The compliance-review group is signed off by DOT Compliance Support, so its
-   initials column needs more room than the plain "Trainer" one (wide screens
-   only — phones keep the stacked, equal-width layout above). */
+/* The initials columns are the same width in every group (see .co-tr above) so
+   the boxes stay straight down the card; this just lets the spelled-out header
+   words wrap on wider screens. */
 @media (min-width: 481px) {
-  .co-table-wide .co-tr { width: 104px; }
   .co-row.co-th .co-drv, .co-row.co-th .co-tr { white-space: normal; line-height: 1.15; }
 }
 
