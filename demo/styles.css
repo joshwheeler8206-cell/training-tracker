@@ -156,8 +156,9 @@ main#empty { text-align: center; }
    initials boxes stop lining up down the card (the compliance group's longer
    label used to be given an extra 34px, which shifted its columns left). So
    both initials columns use the width the longest label needs. */
-.co-drv { width: 70px; flex-shrink: 0; }
-.co-tr { width: 104px; flex-shrink: 0; }
+/* Trainee and trainer/compliance initials boxes are the SAME size so every
+   box in every group lines up in two straight columns. */
+.co-drv, .co-tr { width: 104px; flex-shrink: 0; }
 .co-date { width: 118px; flex-shrink: 0; }
 /* The header cells name the initials ("Trainee Initials" / "Trainer Initials").
    Phones get the short wording instead — see the 480px block below. */
@@ -237,7 +238,7 @@ textarea { font-family: inherit; }
   .co-row.co-th .co-drv, .co-row.co-th .co-tr { white-space: normal; line-height: 1.15; }
   .co-lbl-full { display: none; }
   .co-lbl-short { display: inline; }
-  .co-drv, .co-tr, .co-date { flex: 1 1 0; width: auto; }
+  .co-drv, .co-tr, .co-date { flex: 1 1 0; width: auto; min-width: 0; }
 }
 
 /* The initials columns are the same width in every group (see .co-tr above) so
