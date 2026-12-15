@@ -136,6 +136,7 @@ function makeSigPad(label, initial) {
   const wrap = el('div', { class: 'sigpad-wrap' });
   const canvas = el('canvas', { class: 'sigpad', width: 600, height: 200 });
   const ctx = canvas.getContext ? canvas.getContext('2d') : null;
+  let inked = !!initial;  // white background is opaque, so pixels can't tell a blank pad from a signed one
   if (ctx) {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -154,7 +155,7 @@ function makeSigPad(label, initial) {
       return { x: (src.clientX - r.left) * (canvas.width / r.width), y: (src.clientY - r.top) * (canvas.height / r.height) };
     };
     const down = (e) => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
-    const move = (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    const move = (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); inked = true; };
     const up = () => (drawing = false);
     canvas.addEventListener('mousedown', down);
     canvas.addEventListener('mousemove', move);
@@ -168,14 +169,14 @@ function makeSigPad(label, initial) {
   bar.appendChild(el('span', { class: 'sigpad-label' }, [label]));
   bar.appendChild(el('button', {
     class: 'btn ghost small',
-    onclick: () => { if (ctx) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); } },
+    onclick: () => { if (ctx) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); inked = false; } },
   }, ['Clear']));
   wrap.appendChild(bar);
   wrap.appendChild(canvas);
   return {
     wrap,
     canvas,
-    get: () => (ctx && ctx.getImageData && ctx.getImageData(0, 0, canvas.width, canvas.height).data.some((v, i) => i % 4 === 3 && v > 0) ? canvas.toDataURL() : null),
+    get: () => (ctx && inked ? canvas.toDataURL() : null),
   };
 }
 
